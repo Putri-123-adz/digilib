@@ -93,33 +93,71 @@ if (isset($_POST['submit'])) {
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
 <style>
-body {
-    background: #f1f5f9;
+body{
+    background:#ffe4ec;
+    font-family:'Segoe UI',sans-serif;
+    transition:.3s;
 }
 
-.sidebar {
-    min-height: 100vh;
-    background: linear-gradient(180deg,#1e293b,#0f172a);
-    color: white;
-    padding: 20px;
+/* SIDEBAR */
+
+.sidebar{
+    min-height:100vh;
+    background:linear-gradient(180deg,#ff9ecf,#ff6fa5);
+    color:white;
+    padding:20px;
 }
 
-.sidebar a {
-    display: flex;
-    gap: 10px;
-    padding: 10px;
-    color: #cbd5f5;
-    text-decoration: none;
-    border-radius: 10px;
+.sidebar h4{
+    font-weight:bold;
 }
 
-.sidebar a:hover {
-    background:#334155;
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    color:#fff;
+    text-decoration:none;
+    border-radius:15px;
+    transition:.2s;
+    margin-bottom:5px;
+}
+
+.sidebar a:hover,
+.sidebar .active{
+    background:#ffb6d9;
     color:white;
 }
 
-.card {
-    border-radius:15px;
+/* HEADER */
+
+.header-box{
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(255,105,180,.2);
+    border:none;
+}
+
+.header-box h4{
+    color:#d63384;
+}
+
+/* CARD */
+
+.custom-card{
+    background:white;
+    border-radius:20px;
+    padding:18px;
+    box-shadow:0 5px 15px rgba(255,105,180,.2);
+    border:none;
+    transition:.3s;
+    height:100%;
+}
+
+.custom-card:hover{
+    transform:translateY(-5px);
 }
 </style>
 </head>
@@ -130,7 +168,7 @@ body {
 <div class="row">
 
 <div class="col-md-2 sidebar">
-    <h4><i class="fa fa-book"></i> E-PERPUS</h4>
+    <h4>🎀 E-PERPUS🎀</h4>
     <hr>
 
     <?php if ($role == 'admin' || $role == 'pustakawan'): ?>

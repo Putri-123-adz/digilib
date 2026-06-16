@@ -21,35 +21,142 @@ $role = $user['role'];
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <style>
-        body { background: #f1f5f9; }
-        .sidebar { 
-            min-height: 100vh; 
-            background: linear-gradient(180deg,#1e293b,#0f172a); 
-            color: white; padding: 20px; 
-        }
-        .sidebar a { 
-            display: flex; gap: 10px; padding: 10px; 
-            color: #cbd5f5; text-decoration: none; border-radius: 10px; 
-        }
-        .sidebar a:hover { background:#334155; color:white; }
-        .card-buku { 
-            border: none; border-radius: 15px; overflow: hidden; 
-            transition: transform 0.3s; background: white;
-        }
-        .card-buku:hover { transform: translateY(-5px); }
-        .cover-img { height: 250px; object-fit: cover; width: 100%; }
-        .no-cover { 
-            height: 250px; background: #e2e8f0; 
-            display: flex; align-items: center; justify-content: center; color: #94a3b8; 
-        }
-        .badge-kategori { position: absolute; top: 10px; right: 10px; }
+       body{
+    background:#ffe4ec;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* SIDEBAR */
+.sidebar{
+    min-height:100vh;
+    background:linear-gradient(180deg,#ff9ecf,#ff6fa5);
+    color:white;
+    padding:20px;
+}
+
+.sidebar h4{
+    font-weight:bold;
+}
+
+.sidebar a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px;
+    color:#fff;
+    text-decoration:none;
+    border-radius:15px;
+    transition:.2s;
+    margin-bottom:5px;
+}
+
+.sidebar a:hover,
+.sidebar .active{
+    background:#ffb6d9;
+    color:white;
+}
+
+.sidebar a.text-danger{
+    color:#dc3545 !important;
+}
+
+.sidebar a.text-danger:hover{
+    color:#dc3545 !important;
+}
+
+/* CARD BUKU */
+.card-buku{
+    background:white;
+    border:none;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.3s;
+    box-shadow:0 5px 15px rgba(255,105,180,.2);
+}
+
+.card-buku:hover{
+    transform:translateY(-5px);
+}
+
+.cover-img{
+    height:250px;
+    object-fit:cover;
+    width:100%;
+}
+
+.no-cover{
+    height:250px;
+    background:#ffd6e7;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#ff6fa5;
+}
+
+/* BADGE KATEGORI */
+.badge-kategori{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:#d63384 !important;
+}
+
+/* JUDUL */
+h3{
+    color:#d63384;
+    font-weight:bold;
+}
+
+/* SEARCH */
+.form-control{
+    border-radius:12px;
+    border:1px solid #ffc2d1;
+}
+
+.form-control:focus{
+    border-color:#ff6fa5;
+    box-shadow:0 0 0 .2rem rgba(255,111,165,.25);
+}
+
+/* BUTTON */
+.btn-primary{
+    background:#ff6fa5;
+    border:none;
+}
+
+.btn-primary:hover{
+    background:#ff4d94;
+}
+
+.btn-success{
+    background:#ff6fa5;
+    border:none;
+}
+
+.btn-success:hover{
+    background:#ff4d94;
+}
+
+/* STATUS */
+.bg-success{
+    background:#ff6fa5 !important;
+}
+
+.bg-danger{
+    background:#dc3545 !important;
+}
+
+/* TEXT */
+.text-primary{
+    color:#d63384 !important;
+}
     </style>
 </head>
 <body>
 <div class="container-fluid">
     <div class="row">
         <div class="col-md-2 sidebar">
-            <h4><i class="fa fa-book"></i> E-PERPUS</h4>
+            <h4>🎀 E-PERPUS🎀</h4>
             <hr>
             <a href="dashboard.php"><i class="fa fa-home"></i> Dashboard</a>
             <a href="daftar_buku.php" class="bg-primary text-white"><i class="fa fa-search"></i> Katalog Buku</a>
