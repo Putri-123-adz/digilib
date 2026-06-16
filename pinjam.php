@@ -25,15 +25,19 @@ $query = mysqli_query($conn, "
         p.*,
         b.judul,
         b.pengarang,
-        b.cover,
+        b.cover_buku,
         b.file_pdf
     FROM pinjam p
-    JOIN buku b 
+    JOIN buku b
         ON p.id_buku = b.id_buku
     WHERE p.id_pengguna = '$id_pengguna'
     AND p.status != 'dikembalikan'
     ORDER BY p.tanggal_pinjam DESC
 ");
+
+if (!$query) {
+    die("Error SQL: " . mysqli_error($conn));
+}
 
 $total_pinjam = mysqli_num_rows($query);
 
@@ -56,17 +60,18 @@ $total_pinjam = mysqli_num_rows($query);
 <style>
 
 body{
-    background:#edf5ef;
-    font-family:Arial, sans-serif;
+    background:#ffe4ec;
+    font-family:'Segoe UI',sans-serif;
+    transition:.3s;
 }
 
 /* SIDEBAR */
 
 .sidebar{
     min-height:100vh;
-    background:linear-gradient(to bottom,#1b4332,#2d6a4f);
-    padding:20px;
+    background:linear-gradient(180deg,#ff9ecf,#ff6fa5);
     color:white;
+    padding:20px;
 }
 
 .sidebar h4{
@@ -77,21 +82,17 @@ body{
     display:flex;
     align-items:center;
     gap:10px;
-    padding:12px;
-    margin-bottom:8px;
+    padding:10px;
+    color:#fff;
     text-decoration:none;
-    color:#d8f3dc;
-    border-radius:10px;
-    transition:0.3s;
+    border-radius:15px;
+    transition:.2s;
+    margin-bottom:5px;
 }
 
-.sidebar a:hover{
-    background:#40916c;
-    color:white;
-}
-
+.sidebar a:hover,
 .sidebar .active{
-    background:#52b788;
+    background:#ffb6d9;
     color:white;
 }
 
@@ -100,22 +101,29 @@ body{
 .header-box{
     background:white;
     padding:20px;
-    border-radius:14px;
-    border-left:5px solid #2d6a4f;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(255,105,180,.2);
+    border:none;
+}
+
+.header-box h4{
+    color:#d63384;
 }
 
 /* CARD */
 
 .custom-card{
     background:white;
-    border-radius:16px;
+    border-radius:20px;
     padding:18px;
-    transition:0.3s;
+    box-shadow:0 5px 15px rgba(255,105,180,.2);
+    border:none;
+    transition:.3s;
     height:100%;
 }
 
 .custom-card:hover{
-    transform:translateY(-3px);
+    transform:translateY(-5px);
 }
 
 /* COVER */
@@ -125,7 +133,8 @@ body{
     height:115px;
     object-fit:cover;
     border-radius:10px;
-    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    border:2px solid #ffc2d1;
+    box-shadow:0 4px 10px rgba(255,105,180,.2);
 }
 
 /* STATUS */
@@ -138,28 +147,86 @@ body{
 }
 
 .status-pinjam{
-    background:#ffe066;
-    color:#5c4700;
+    background:#ffd6e7;
+    color:#d63384;
 }
 
 .status-terlambat{
-    background:#ff6b6b;
+    background:#ff4d94;
     color:white;
 }
 
 /* BUTTON */
 
 .btn-custom{
-    border-radius:10px;
+    border-radius:12px;
     font-weight:bold;
 }
 
-/* EMPTY */
+.btn-success{
+    background:#ff6fa5;
+    border:none;
+}
+
+.btn-success:hover{
+    background:#ff4d94;
+}
+
+.btn-danger{
+    border:none;
+    border-radius:12px;
+}
+
+.btn-danger:hover{
+    background:#dc3545;
+}
+
+.btn-secondary{
+    background:#ffc2d1;
+    border:none;
+    color:#6c757d;
+}
+
+.btn-secondary:hover{
+    background:#ffb3c6;
+    color:#495057;
+}
+
+/* TOTAL BUKU */
+
+.badge.bg-success{
+    background:#ff6fa5 !important;
+    border-radius:15px;
+    font-size:15px;
+}
+
+/* EMPTY DATA */
 
 .empty-box{
     background:white;
-    border-radius:16px;
+    border-radius:20px;
     padding:60px 20px;
+    box-shadow:0 5px 15px rgba(255,105,180,.2);
+}
+
+.empty-box h4{
+    color:#d63384;
+}
+
+/* TEXT */
+
+.text-success{
+    color:#d63384 !important;
+}
+
+.form-label{
+    color:#d63384;
+}
+
+/* GARIS */
+
+hr{
+    border-color:#ffb6d9;
 }
 
 </style>
@@ -173,7 +240,7 @@ body{
     <!-- SIDEBAR -->
     <div class="col-md-2 sidebar">
 
-        <h4>📚 E-PERPUS</h4>
+        <h4>🎀 E-PERPUS🎀</h4>
         <hr>
 
         <a href="dashboard.php">
@@ -254,10 +321,10 @@ body{
                                 <!-- COVER -->
                                 <div>
 
-                                    <?php if(!empty($row['cover'])): ?>
+                                    <?php if(!empty($row['cover_buku'])): ?>
 
                                         <img 
-                                            src="uploads/cover/<?= htmlspecialchars($row['cover']); ?>" 
+                                            src="uploads/cover/<?= htmlspecialchars($row['cover_buku']); ?>" 
                                             class="img-buku"
                                         >
 

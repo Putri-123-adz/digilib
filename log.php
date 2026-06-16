@@ -57,7 +57,7 @@ $stat_users   = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(DISTINCT id
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<title>Log Aktivitas | E-PERPUS</title>
+<title>Log Aktivitas | 🎀 E-PERPUS🎀</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Halaman log aktivitas pengguna sistem perpustakaan E-PERPUS">
 

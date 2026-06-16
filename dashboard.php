@@ -110,11 +110,13 @@ h3, h5 {
         <a href="buku.php"><i class="fa fa-book"></i> Buku</a>
         <a href="pinjam.php"><i class="fa fa-handshake"></i> Pinjam</a>
         <a href="log.php"><i class="fa fa-clock"></i> Log</a>
+        <a href="log.php"><i class="fa fa-clock"></i> Kelola Pengguna</a>
     <?php endif; ?>
 
     <?php if ($role=='anggota'): ?>
         <a href="daftar_buku.php"><i class="fa fa-book"></i> Buku</a>
         <a href="buku_pinjam.php"><i class="fa fa-book-reader"></i> Dipinjam</a>
+        
     <?php endif; ?>
 
     <hr>
